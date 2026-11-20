@@ -1,0 +1,683 @@
+{
+  "Name": "JellyGlance",
+  "Version": "0.1.0.0",
+  "Author": "Nerdy Technician",
+  "URL": "https://github.com/JellyGlance/OpenDeck-JellyGlance",
+  "Description": "Live JellyGlance widgets on your keys: now playing, library, downloads, requests, health and more.",
+  "Category": "JellyGlance",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "CodePath": "plugin.js",
+  "PropertyInspectorPath": "pi.html",
+  "SDKVersion": 2,
+  "Nodejs": {
+    "Version": "20"
+  },
+  "Software": {
+    "MinimumVersion": "6.4"
+  },
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.15"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "dev.nerdytech.jellyglance.nowplaying",
+      "Name": "Now Playing",
+      "Tooltip": "Live Jellyfin sessions playing right now. Press to step through each stream.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.sessions",
+      "Name": "Playback",
+      "Tooltip": "Recent, today and 24 hour playback counts.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.viewers",
+      "Name": "Viewers",
+      "Tooltip": "Distinct viewers today and synced user count.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.watch",
+      "Name": "Watch Time",
+      "Tooltip": "Watch-time totals for today, this week and all time.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.activity",
+      "Name": "Activity",
+      "Tooltip": "Latest playback rows.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.statistics",
+      "Name": "Top Stats",
+      "Tooltip": "Top titles and users this week.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.users",
+      "Name": "Users",
+      "Tooltip": "User roster with last activity.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.devices",
+      "Name": "Devices",
+      "Tooltip": "Known Jellyfin client devices.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.catalog",
+      "Name": "Catalog",
+      "Tooltip": "Movies, shows, episodes and items added this week.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.recent",
+      "Name": "Recently Added",
+      "Tooltip": "Recently added library titles.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.libraries",
+      "Name": "Libraries",
+      "Tooltip": "Per-library sizes and catalog totals.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.storage",
+      "Name": "Storage",
+      "Tooltip": "Library storage total and upcoming Arr estimate.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.downloads",
+      "Name": "Downloads",
+      "Tooltip": "Download queue counts and the items in it.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.stalled",
+      "Name": "Stalled",
+      "Tooltip": "Stalled or failed download items. Turns amber when there are any.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.stitched",
+      "Name": "Queue",
+      "Tooltip": "Cached download queue matched to requests.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.requests",
+      "Name": "Requests",
+      "Tooltip": "Seerr request counts by status.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.issues",
+      "Name": "Issues",
+      "Tooltip": "Seerr issue counts by status. Turns amber when there are any.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.calendar",
+      "Name": "Calendar",
+      "Tooltip": "Arr releases today and upcoming.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.today",
+      "Name": "Releases Today",
+      "Tooltip": "Arr releases due today.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.transcodes",
+      "Name": "Tdarr",
+      "Tooltip": "Tdarr active, queued and error counts.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.maintainerr",
+      "Name": "Maintainerr",
+      "Tooltip": "Maintainerr cleanup counts and reclaimable size.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.health",
+      "Name": "Health",
+      "Tooltip": "Digest, live Jellyfin ping and backup hint. Goes red when a health flag is false.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.jellyfinstatus",
+      "Name": "Jellyfin",
+      "Tooltip": "Live Jellyfin reachability and version.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.digest",
+      "Name": "Ops Digest",
+      "Tooltip": "Ops digest items that need attention.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.repair",
+      "Name": "Repair",
+      "Tooltip": "Missing posters, runtime and unmatched imports.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.invites",
+      "Name": "Invites",
+      "Tooltip": "Cached Wizarr invite links.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.autobrr",
+      "Name": "autobrr",
+      "Tooltip": "Cached autobrr release hits.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.automation",
+      "Name": "Integrations",
+      "Tooltip": "Latest integration health results.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.webhooks",
+      "Name": "Webhooks",
+      "Tooltip": "Recent webhook deliveries.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.jobs",
+      "Name": "Glance Jobs",
+      "Tooltip": "Latest JellyGlance task runs.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.jellyfinjobs",
+      "Name": "Jellyfin Tasks",
+      "Tooltip": "Live Jellyfin scheduled tasks.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.newsletter",
+      "Name": "Newsletter",
+      "Tooltip": "Last newsletter send and next digest.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.backup",
+      "Name": "Backup",
+      "Tooltip": "Last backup hint and destination kind.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.homepage",
+      "Name": "Snapshot",
+      "Tooltip": "The all-in-one dashboard snapshot. Press to step through every value.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.custom",
+      "Name": "Custom",
+      "Tooltip": "Any JellyGlance widget route and any field in it. Set the route in the key settings.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "UUID": "dev.nerdytech.jellyglance.stop",
+      "Name": "Stop Stream",
+      "Tooltip": "Press to pick a stream, hold to stop it. Needs a widgets-write or full API key.",
+      "Icon": "icons/action",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "ShowTitle": true
+        }
+      ]
+    }
+  ]
+}

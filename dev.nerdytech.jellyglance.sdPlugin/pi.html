@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JellyGlance</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #1f2227; --card: #2a2e35; --field: #1a1d21; --line: #3b414b;
+    --text: #e8eaed; --muted: #9aa1ab; --accent: #8f7bff; --accent2: #3cc2ee; --ok: #3ddc84; --bad: #ff6b6b; --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .logo { width: 34px; height: 34px; flex: none; border-radius: 9px; background: linear-gradient(145deg, #2b2f3f, #14161d); display: grid; place-items: center; box-shadow: 0 0 0 1px #000 inset, 0 1px 0 #ffffff14 inset; }
+  .logo svg { width: 22px; height: 22px; filter: drop-shadow(0 0 4px #8f7bff77); }
+  .title { font-weight: 650; font-size: 14px; letter-spacing: .01em; }
+  .sub { color: var(--muted); font-size: 11.5px; }
+  .grow { flex: 1; min-width: 0; }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: #ffffff0d; border: 1px solid var(--line); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: #6b7280; }
+  .chip.ok { color: var(--ok); border-color: #3ddc8455; background: #3ddc8412; }
+  .chip.ok i { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+  .chip.bad { color: var(--bad); border-color: #ff6b6b55; background: #ff6b6b12; }
+  .chip.bad i { background: var(--bad); box-shadow: 0 0 6px var(--bad); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px 12px; margin-bottom: 10px; }
+  .card h3 { margin: 0 0 4px; font-size: 10.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  label { display: block; margin: 9px 0 3px; color: var(--text); }
+  input[type=text], input[type=password], input[type=number], select {
+    width: 100%; padding: 7px 9px; background: var(--field); color: var(--text);
+    border: 1px solid var(--line); border-radius: 7px; font: inherit; transition: border-color .12s, box-shadow .12s;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px #8f7bff2a; }
+  .check { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; }
+  .check input { margin: 3px 0 0; accent-color: var(--accent); }
+  .check label { margin: 0; }
+  .hint { color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 8px; }
+  .note { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: #fbbf2414; border: 1px solid #fbbf2455; color: #f6d27a; font-size: 12px; }
+
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+  summary:hover { color: var(--text); }
+
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  button { padding: 7px 14px; background: linear-gradient(#9a89ff, #6f5be0); color: #120d33; border: 0; border-radius: 7px; font: inherit; font-weight: 650; cursor: pointer; box-shadow: 0 1px 0 #ffffff55 inset, 0 1px 2px #0006; }
+  button:hover { filter: brightness(1.08); }
+  button:active { transform: translateY(1px); }
+  #status { flex: 1; min-width: 0; font-size: 12px; color: var(--muted); }
+  #status.ok { color: var(--ok); }
+  #status.bad { color: var(--bad); }
+  .hidden { display: none; }
+
+  #live { margin-top: 8px; max-height: 190px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--field); }
+  #live div { display: flex; gap: 8px; padding: 4px 9px; border-bottom: 1px solid #ffffff0a; cursor: pointer; font-size: 12px; }
+  #live div:hover { background: #8f7bff1a; }
+  #live div:last-child { border-bottom: 0; }
+  #live b { font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #live span { color: var(--muted); max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #live em { color: var(--muted); padding: 8px 9px; display: block; font-style: normal; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#8f7bff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3.1" fill="#3cc2ee" stroke="#3cc2ee"/></svg>
+  </div>
+  <div class="grow">
+    <div class="title" id="actionName">JellyGlance</div>
+    <div class="sub">Live widgets on your keys</div>
+  </div>
+  <span class="chip" id="chip"><i></i><span id="chipText">Not checked</span></span>
+</div>
+
+<div class="card">
+  <h3>This key</h3>
+  <div id="stopNote" class="note hidden">Press to pick a stream, hold for about a second to stop it. This needs an API key with widgets-write or full access.</div>
+
+  <div id="customRoute" class="hidden">
+    <label for="routeMain">Widget route</label>
+    <input type="text" id="routeMain" placeholder="/api/widgets/sessions" autocomplete="off" spellcheck="false">
+    <div class="hint">Any JellyGlance route that returns JSON, for example <code>/api/widgets/statistics</code>.</div>
+  </div>
+
+  <div id="fieldBlock">
+    <label for="field">Show this value first</label>
+    <input type="text" id="field" list="fieldList" placeholder="Auto: pick the best value, press to cycle" autocomplete="off" spellcheck="false">
+    <datalist id="fieldList"></datalist>
+    <div class="hint">Pick from what JellyGlance returns (or click a row under Live data). A press still cycles through the other values.</div>
+  </div>
+
+  <div class="two">
+    <div><label for="label">Label</label><input type="text" id="label" placeholder="Default name"></div>
+    <div><label for="unit">Unit</label><input type="text" id="unit" placeholder="e.g. GB, %"></div>
+  </div>
+
+  <div id="alertBlock">
+    <label>Colour the key when the value is</label>
+    <div class="three">
+      <select id="compare">
+        <option value="gte">At or above</option>
+        <option value="lte">At or below</option>
+      </select>
+      <input type="number" id="warnAt" placeholder="Amber at">
+      <input type="number" id="alertAt" placeholder="Red at (flashes)">
+    </div>
+    <div class="hint">Leave empty for the built-in rules: problem counts such as stalled, failed or error turn amber or red, and health flags turn red when false.</div>
+  </div>
+
+  <details id="listBlock">
+    <summary>Lists (streams, downloads, ...)</summary>
+    <label for="itemTitle">Item title field</label>
+    <input type="text" id="itemTitle" placeholder="Auto: title, name, item ..." autocomplete="off" spellcheck="false">
+    <div class="hint">Path inside each list item, for example <code>nowPlayingItem.name</code>.</div>
+  </details>
+
+  <details id="routeAdv">
+    <summary>Advanced: use a different route</summary>
+    <label for="routeAdvInput">Widget route override</label>
+    <input type="text" id="routeAdvInput" placeholder="Leave empty to use this key's own route" autocomplete="off" spellcheck="false">
+  </details>
+
+  <div class="check"><input type="checkbox" id="trend" checked><label for="trend">Show trend strip for numbers</label></div>
+  <div class="check"><input type="checkbox" id="flash" checked><label for="flash">Flash when it turns red</label></div>
+
+  <div id="pressBlock">
+    <label for="onPress">When pressed</label>
+    <select id="onPress">
+      <option value="cycle">Cycle values (long press opens JellyGlance)</option>
+      <option value="refresh">Refresh now</option>
+      <option value="open">Open JellyGlance</option>
+    </select>
+  </div>
+
+  <details id="liveBlock" open>
+    <summary>Live data</summary>
+    <div id="live"><em>Not loaded yet.</em></div>
+  </details>
+</div>
+
+<div class="card">
+  <h3>Connection (shared by all keys)</h3>
+  <label for="baseUrl">JellyGlance URL</label>
+  <input type="text" id="baseUrl" placeholder="https://jellyglance.example.com" autocomplete="off" spellcheck="false">
+  <label for="apiKey">API key</label>
+  <input type="password" id="apiKey" placeholder="Sent as x-api-token" autocomplete="off" spellcheck="false">
+  <div class="hint">JellyGlance: Settings, API Key. A widgets-only key is enough to read. Stop Stream needs a write-enabled key.</div>
+  <label for="interval">Refresh every (seconds)</label>
+  <input type="number" id="interval" min="10" max="3600" value="30">
+  <div class="check"><input type="checkbox" id="insecure"><label for="insecure">Allow self-signed certificate</label></div>
+  <div class="row">
+    <button id="test" type="button">Test connection</button>
+    <div id="status"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Look</h3>
+  <div class="check"><input type="checkbox" id="hostText"><label for="hostText">Let OpenDeck draw the key text</label></div>
+  <div class="hint">Off by default: the plugin draws icon and text itself. Turn this on if the text looks wrong on your deck. You then get a plain card with OpenDeck's own title.</div>
+</div>
+
+<script>
+  let ws, uuid, actionUUID, settings = {}, globalSettings = {};
+  const $ = (id) => document.getElementById(id);
+  const send = (o) => ws && ws.readyState === 1 && ws.send(JSON.stringify(o));
+  const sendPlugin = (payload) => send({ event: 'sendToPlugin', action: actionUUID, context: uuid, payload });
+  const idOf = () => String(actionUUID || '').split('.').pop();
+
+  function connectElgatoStreamDeckSocket(port, inUUID, registerEvent, info, actionInfo) {
+    uuid = inUUID;
+    const ai = JSON.parse(actionInfo);
+    actionUUID = ai.action;
+    settings = (ai.payload && ai.payload.settings) || {};
+    const id = idOf();
+    const isCustom = id === 'custom', isStop = id === 'stop';
+    $('customRoute').classList.toggle('hidden', !isCustom);
+    $('routeAdv').classList.toggle('hidden', isCustom);
+    $('stopNote').classList.toggle('hidden', !isStop);
+    for (const b of ['fieldBlock', 'alertBlock', 'pressBlock']) $(b).classList.toggle('hidden', isStop);
+    $('listBlock').classList.toggle('hidden', false);
+    fillKey();
+
+    ws = new WebSocket('ws://127.0.0.1:' + port);
+    ws.onopen = () => {
+      send({ event: registerEvent, uuid });
+      send({ event: 'getSettings', context: uuid });
+      send({ event: 'getGlobalSettings', context: uuid });
+      sendPlugin({ cmd: 'hello' });
+    };
+    ws.onmessage = (e) => {
+      const msg = JSON.parse(e.data);
+      if (msg.event === 'didReceiveSettings') { settings = msg.payload.settings || {}; fillKey(); }
+      else if (msg.event === 'didReceiveGlobalSettings') { globalSettings = msg.payload.settings || {}; fillGlobal(); }
+      else if (msg.event === 'sendToPropertyInspector' && msg.payload && msg.payload.cmd === 'status') showStatus(msg.payload);
+    };
+  }
+  window.connectElgatoStreamDeckSocket = connectElgatoStreamDeckSocket;
+
+  function fillKey() {
+    const custom = idOf() === 'custom';
+    $('routeMain').value = custom ? settings.route || '' : '';
+    $('routeAdvInput').value = custom ? '' : settings.route || '';
+    if (!custom && settings.route) $('routeAdv').open = true;
+    $('field').value = settings.field || '';
+    $('label').value = settings.label || '';
+    $('unit').value = settings.unit || '';
+    $('compare').value = settings.compare || 'gte';
+    $('warnAt').value = settings.warnAt === undefined ? '' : settings.warnAt;
+    $('alertAt').value = settings.alertAt === undefined ? '' : settings.alertAt;
+    $('itemTitle').value = settings.itemTitle || '';
+    if (settings.itemTitle) $('listBlock').open = true;
+    $('trend').checked = settings.trend !== false;
+    $('flash').checked = settings.flash !== false;
+    $('onPress').value = settings.onPress || 'cycle';
+  }
+  function fillGlobal() {
+    $('baseUrl').value = globalSettings.baseUrl || '';
+    $('apiKey').value = globalSettings.apiKey || '';
+    $('interval').value = globalSettings.interval || 30;
+    $('insecure').checked = !!globalSettings.insecure;
+    $('hostText').checked = !!globalSettings.hostText;
+  }
+
+  function showStatus(p) {
+    const el = $('status'), chip = $('chip');
+    if (!p.polled) {
+      el.className = ''; el.textContent = '';
+      chip.className = 'chip'; $('chipText').textContent = 'Not checked';
+    } else {
+      el.className = p.ok ? 'ok' : 'bad'; el.textContent = p.message;
+      chip.className = 'chip ' + (p.ok ? 'ok' : 'bad');
+      $('chipText').textContent = p.ok ? 'Connected' : 'Problem';
+    }
+    const dl = $('fieldList'), live = $('live');
+    dl.innerHTML = ''; live.innerHTML = '';
+    const fields = p.fields || [];
+    if (!fields.length) { const em = document.createElement('em'); em.textContent = p.ok ? 'No fields in this response.' : p.message || 'Not loaded yet.'; live.appendChild(em); }
+    fields.forEach((f) => {
+      const o = document.createElement('option'); o.value = f.path; o.label = f.sample; dl.appendChild(o);
+      const row = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = f.path;
+      const s = document.createElement('span'); s.textContent = f.sample;
+      row.appendChild(b); row.appendChild(s);
+      row.title = 'Click to show this value first';
+      row.addEventListener('click', () => { $('field').value = f.path; saveKey(); });
+      live.appendChild(row);
+    });
+  }
+
+  let tKey, tGlobal;
+  function saveKey() {
+    clearTimeout(tKey);
+    tKey = setTimeout(() => {
+      const custom = idOf() === 'custom';
+      settings = {
+        route: (custom ? $('routeMain').value : $('routeAdvInput').value).trim(),
+        field: $('field').value.trim(),
+        label: $('label').value.trim(),
+        unit: $('unit').value.trim(),
+        compare: $('compare').value,
+        warnAt: $('warnAt').value,
+        alertAt: $('alertAt').value,
+        itemTitle: $('itemTitle').value.trim(),
+        trend: $('trend').checked,
+        flash: $('flash').checked,
+        onPress: $('onPress').value,
+      };
+      send({ event: 'setSettings', context: uuid, payload: settings });
+    }, 300);
+  }
+  function saveGlobal() {
+    clearTimeout(tGlobal);
+    tGlobal = setTimeout(() => {
+      globalSettings = {
+        baseUrl: $('baseUrl').value.trim(),
+        apiKey: $('apiKey').value.trim(),
+        interval: Math.min(3600, Math.max(10, Number($('interval').value) || 30)),
+        insecure: $('insecure').checked,
+        hostText: $('hostText').checked,
+      };
+      send({ event: 'setGlobalSettings', context: uuid, payload: globalSettings });
+      sendPlugin({ cmd: 'reload' });
+    }, 700);
+  }
+
+  ['routeMain', 'routeAdvInput', 'field', 'label', 'unit', 'warnAt', 'alertAt', 'itemTitle'].forEach((id) => $(id).addEventListener('input', saveKey));
+  ['compare', 'trend', 'flash', 'onPress'].forEach((id) => $(id).addEventListener('change', saveKey));
+  ['baseUrl', 'apiKey', 'interval'].forEach((id) => $(id).addEventListener('input', saveGlobal));
+  $('insecure').addEventListener('change', saveGlobal);
+  $('hostText').addEventListener('change', saveGlobal);
+  $('test').addEventListener('click', () => { $('status').className = ''; $('status').textContent = 'Testing…'; sendPlugin({ cmd: 'test' }); });
+</script>
+</body>
+</html>
